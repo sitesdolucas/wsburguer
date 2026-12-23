@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WS Burguer — peça online</title><meta name="description" content="WS Burguer: veja o cardápio e faça seu pedido pelo WhatsApp.">
+<style>
+:root{--bg:#140b0b;--card:#231313;--ink:#fff2f2;--mut:#d1abab;--acc:#dc2626;--acc2:#fbbf24;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+button,input,textarea,select{font:inherit;color:inherit}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(120% 90% at 100% 0%,var(--acc) 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,var(--acc2) 0%,transparent 60%),var(--bg);padding:28px 0 36px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px;font-size:18px}
+.logo i{font-style:normal;font-size:30px;width:48px;height:48px;border-radius:14px;background:rgba(0,0,0,.35);display:grid;place-items:center}
+.st{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.4)}
+.st.on{color:#7dffa0}.st.off{color:#ffb0a0}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:26px 0 10px;font-weight:900;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--acc2)}
+.sub{color:var(--ink);opacity:.9;max-width:560px;margin:0 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.pills span{background:rgba(0,0,0,.35);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:0 20px;font-weight:800;cursor:pointer;background:var(--acc2);color:#1a1208}
+.btn.wa{background:#25d366;color:#0b2914}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.tabs .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:14px}
+.tabs a.on{background:var(--acc);border-color:var(--acc)}
+h2{font-size:24px;margin:28px 0 12px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.em{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.it .tx{flex:1;min-width:0}.it b{display:block;font-size:16px}.it p{margin:2px 0 6px;color:var(--mut);font-size:13px}
+.pr{font-weight:900;color:var(--acc2)}.pr s{color:var(--mut);font-weight:400;margin-right:6px;font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:var(--acc);padding:2px 8px;border-radius:99px;margin-bottom:4px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:36px;height:36px;border-radius:10px;border:0;background:var(--acc2);color:#1a1208;font-weight:900;font-size:20px;cursor:pointer}
+.q button.m{background:rgba(255,255,255,.12);color:var(--ink)}.q span{min-width:18px;text-align:center;font-weight:800}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:30px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.box h3{margin:0 0 8px}
+.hr{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px dashed var(--line)}.hr.hj{color:var(--acc2);font-weight:800}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 18px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 18px;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none}
+.bar .w{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sh{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;border:1px solid var(--line)}
+.sh h3{margin:0 0 10px;font-size:22px}.ln{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,textarea,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:14px 0}
+.nt{font-size:12px;color:var(--mut);margin-top:10px}
+</style></head><body>
+<header class="hero"><div class="w">
+<div class="top"><div class="logo"><i>🍔</i><span>WS Burguer</span></div><span class="st" id="st"></span></div>
+<h1>Lanche autêntico<br><em>em Carmo.</em></h1>
+<p class="sub">Hambúrguer no ponto, molho da casa e hot dog robusto. Monte seu pedido e ele chega pronto no nosso WhatsApp.</p>
+<div class="pills"><span>Hamburgueria</span><span>Carmo</span><span>Todo dia 18h–00h</span></div>
+<div class="btns"><a href="#cardapio"><button class="btn">Ver cardápio e pedir</button></a><a id="zap" target="_blank" rel="noopener"><button class="btn wa">Chamar no WhatsApp</button></a></div>
+</div></header>
+<nav class="tabs"><div class="w" id="tabs"></div></nav>
+<main class="w" id="cardapio"></main>
+<section class="w"><div class="info">
+<div class="box"><h3>Horário</h3><div id="hrs"></div></div>
+<div class="box"><h3>Onde estamos</h3><p style="margin:0 0 10px">R. Joaquim Simões de Araújo · Carmo – RJ</p><a id="map" target="_blank" rel="noopener"><button class="btn ghost">Abrir no mapa</button></a></div>
+</div></section>
+<footer>WS Burguer · Carmo – RJ<br>Cardápio de demonstração: itens e preços ilustrativos.</footer>
+<div class="bar" id="bar"><div class="w"><div><b id="bq"></b><br><span id="bt" class="pr"></span></div><button class="btn" id="ver">Ver pedido</button></div></div>
+<div class="ov" id="ov"><div class="sh">
+<h3>Seu pedido</h3><div id="ls"></div>
+<label>Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
+<label>Como quer receber?</label><div class="seg" id="tp"><button data-v="entrega" class="on">Entrega</button><button data-v="retirada">Retirar no local</button></div>
+<div id="ent"><label>Endereço</label><input id="en" placeholder="Rua, número e bairro"><label>Ponto de referência</label><input id="rf" placeholder="Ex.: perto da padaria"></div>
+<label>Pagamento</label><select id="pg"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>
+<div id="trw" style="display:none"><label>Troco para quanto?</label><input id="tr" inputmode="decimal" placeholder="Ex.: 50"></div>
+<label>Observação</label><textarea id="ob" rows="2" placeholder="Ex.: sem cebola"></textarea>
+<div class="tot"><span>Total</span><span id="tt"></span></div>
+<p class="nt" id="txe"></p>
+<button class="btn wa" id="env" style="width:100%">Enviar pedido pelo WhatsApp</button>
+<button class="btn ghost" id="fc" style="width:100%;margin-top:8px">Continuar escolhendo</button>
+</div></div>
+<script>
+{
+const ZAP="5522997153684",TAXA=0,MAPQ="Ws burguer, Carmo RJ";
+const H={"0":["18:00","01:00"],"1":["18:00","00:00"],"2":["18:00","00:00"],"3":["18:00","00:00"],"4":["18:00","00:00"],"5":["18:00","01:00"],"6":["18:00","01:00"]};
+const M=[{"c":"Burgers","n":"Clássico","d":"Blend 150 g, queijo, alface e tomate","p":26,"e":"🍔"},{"c":"Burgers","n":"Cheddar Bacon","d":"Blend 150 g, cheddar cremoso e bacon","p":30,"e":"🥓"},{"c":"Burgers","n":"WS Duplo","d":"Dois blends, cheddar duplo, bacon e molho da casa","p":36,"e":"🍔","tag":"Mais pedido"},{"c":"Burgers","n":"Smash","d":"Smash 90 g, queijo prato e picles","p":20,"e":"🍔"},{"c":"Cachorro-quente","n":"Hot dog simples","d":"Salsicha, molho, batata palha","p":10,"e":"🌭"},{"c":"Cachorro-quente","n":"Hot dog completo","d":"Duas salsichas, purê, milho, bacon e batata palha","p":16,"e":"🌭"},{"c":"Acompanhamentos","n":"Batata frita","d":"Sequinha e crocante","p":16,"e":"🍟"},{"c":"Acompanhamentos","n":"Batata com cheddar e bacon","d":"Porção média","p":24,"e":"🍟"},{"c":"Bebidas","n":"Refrigerante lata","d":"Coca-Cola ou Guaraná","p":6,"e":"🥤"},{"c":"Bebidas","n":"Refrigerante 2 litros","d":"Coca-Cola ou Guaraná","p":14,"e":"🥤"}];
+const $=i=>document.getElementById(i),brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const W=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const cart={};let tipo="entrega";
+const WA="https:"+"\/\/wa.me/";
+$("zap").href=WA+ZAP;
+$("map").href="https:"+"\/\/www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAPQ);
+const mn=t=>{const[a,b]=t.split(":");return +a*60+ +b};
+function aberto(){const d=new Date(),wd=d.getDay(),m=d.getHours()*60+d.getMinutes();const h=H[wd];
+ const pv=H[(wd+6)%7];if(pv&&mn(pv[1])<mn(pv[0])&&m<mn(pv[1]))return true;
+ if(!h)return false;const a=mn(h[0]),b=mn(h[1]);return b<a?m>=a:m>=a&&m<b}
+const ab=aberto();$("st").textContent=ab?"● Aberto agora":"● Fechado agora";$("st").className="st "+(ab?"on":"off");
+$("hrs").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="hr ${i===new Date().getDay()?"hj":""}"><span>${W[i]}</span><span>${H[i]?H[i][0]+" – "+H[i][1]:"Fechado"}</span></div>`).join("");
+const cats=[...new Set(M.map(x=>x.c))];
+$("tabs").innerHTML=cats.map((c,i)=>`<a href="#c${i}" class="${i?"":"on"}">${c}</a>`).join("");
+function render(){$("cardapio").innerHTML=cats.map((c,i)=>`<h2 id="c${i}">${c}</h2><div class="grid">`+M.map((x,j)=>x.c!==c?"":`<div class="it"><div class="em">${x.e}</div><div class="tx">${x.tag?`<span class="tag">${x.tag}</span>`:""}<b>${x.n}</b><p>${x.d}</p><span class="pr">${x.de?`<s>${brl(x.de)}</s>`:""}${brl(x.p)}</span></div><div class="q">${cart[j]?`<button class="m" data-m="${j}">−</button><span>${cart[j]}</span>`:""}<button data-a="${j}">+</button></div></div>`).join("")+`</div>`).join("");bar()}
+function tot(){let q=0,s=0;for(const j in cart){q+=cart[j];s+=cart[j]*M[j].p}return{q,s}}
+function bar(){const t=tot();$("bar").style.display=t.q?"block":"none";$("bq").textContent=t.q+(t.q>1?" itens":" item");$("bt").textContent=brl(t.s)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.a!=null){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;render()}
+ if(b.dataset.m!=null){if(--cart[b.dataset.m]<=0)delete cart[b.dataset.m];render();if($("ov").style.display==="flex")sheet()}
+ if(b.dataset.v){tipo=b.dataset.v;for(const x of $("tp").children)x.classList.toggle("on",x===b);sheet()}});
+$("tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;for(const x of $("tabs").children)x.classList.toggle("on",x===a)});
+function sheet(){const t=tot();$("ls").innerHTML=Object.keys(cart).map(j=>`<div class="ln"><span>${cart[j]}x ${M[j].n}</span><span>${brl(cart[j]*M[j].p)} <button class="m" data-m="${j}" style="border:0;background:none;color:var(--mut);cursor:pointer">✕</button></span></div>`).join("")||"<p>Seu carrinho está vazio.</p>";
+ const tx=tipo==="entrega"?TAXA:0;$("ent").style.display=tipo==="entrega"?"block":"none";$("tt").textContent=brl(t.s+tx);
+ $("txe").textContent=tipo==="entrega"?(TAXA?"Inclui taxa de entrega de "+brl(TAXA)+".":"Taxa de entrega combinada pelo WhatsApp."):"Retirada no local, sem taxa.";
+ $("ov").style.display="flex"}
+$("ver").onclick=sheet;$("fc").onclick=()=>$("ov").style.display="none";
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))$("ov").style.display="none"});
+$("pg").onchange=()=>$("trw").style.display=$("pg").value==="Dinheiro"?"block":"none";
+$("env").onclick=()=>{const t=tot();if(!t.q)return;const nm=$("nm").value.trim();if(!nm){$("nm").focus();$("nm").placeholder="Digite seu nome";return}
+ if(tipo==="entrega"&&!$("en").value.trim()){$("en").focus();$("en").placeholder="Digite o endereço de entrega";return}
+ const tx=tipo==="entrega"?TAXA:0;
+ const L=["*Novo pedido pelo site*",""];for(const j in cart)L.push(cart[j]+"x "+M[j].n+" — "+brl(cart[j]*M[j].p));
+ L.push("");if(tx)L.push("Entrega: "+brl(tx));L.push("*Total: "+brl(t.s+tx)+"*","");
+ L.push("Nome: "+nm);L.push(tipo==="entrega"?"Entregar em: "+$("en").value.trim()+($("rf").value.trim()?" ("+$("rf").value.trim()+")":""):"Vou retirar no local");
+ L.push("Pagamento: "+$("pg").value+($("pg").value==="Dinheiro"&&$("tr").value?" (troco para R$ "+$("tr").value+")":""));
+ if($("ob").value.trim())L.push("Obs.: "+$("ob").value.trim());
+ open(WA+ZAP+"?text="+encodeURIComponent(L.join("\n")),"_blank")};
+render();
+}
+</script></body></html>
